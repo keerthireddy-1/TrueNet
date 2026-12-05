@@ -14,9 +14,10 @@ import { fetchAuditLogs } from '../services/api';
 
 interface AuditPageProps {
   currentRole: string;
+  onRoleChange: (role: string) => void;
 }
 
-export const AuditPage: React.FC<AuditPageProps> = ({ currentRole }) => {
+export const AuditPage: React.FC<AuditPageProps> = ({ currentRole, onRoleChange }) => {
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -47,6 +48,20 @@ export const AuditPage: React.FC<AuditPageProps> = ({ currentRole }) => {
 
   return (
     <div className="p-6 space-y-5 max-w-[1600px] mx-auto text-slate-800">
+      {currentRole === 'Analyst' && (
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="p-5">
+          <h2 className="text-lg font-bold text-slate-900">Misinformation Analysis</h2>
+          <p className="text-sm text-slate-500">AI-powered misinformation detection and analysis.</p>
+        </div>
+        <iframe
+          src="http://127.0.0.1:5000"
+          title="Misinformation Analyzer"
+          className="w-full border-0"
+          style={{ height: '850px' }}
+        />
+      </div>
+      )}
       {/* Header */}
       <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
         <div className="flex items-center space-x-2">
@@ -70,7 +85,8 @@ export const AuditPage: React.FC<AuditPageProps> = ({ currentRole }) => {
           return (
             <div
               key={item.role}
-              className={`p-4 rounded-2xl border space-y-3 transition-all ${
+              onClick={() => onRoleChange(item.role)}
+              className={`p-4 rounded-2xl border space-y-3 transition-all cursor-pointer ${
                 isCurrent
                   ? 'bg-blue-50/50 border-blue-300 shadow-sm'
                   : 'bg-white border-slate-200 shadow-sm'
@@ -147,3 +163,10 @@ export const AuditPage: React.FC<AuditPageProps> = ({ currentRole }) => {
     </div>
   );
 };
+
+
+
+
+
+
+

@@ -200,7 +200,7 @@ export function App() {
           {activeTab === 'lakehouse' && <LakehousePage />}
 
           {activeTab === 'audit' && (
-            <AuditPage currentRole={currentRole} />
+            <AuditPage currentRole={currentRole} onRoleChange={setCurrentRole} />
           )}
 
         </main>
@@ -267,3 +267,4 @@ export function App() {
 }
 
 export default App;
+
