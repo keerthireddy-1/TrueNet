@@ -17,8 +17,22 @@ import { EdgeDetailModal } from './components/graph/EdgeDetailModal';
 import { RelationshipEdge } from './types/api';
 import { fetchDashboard } from './services/api';
 import { AssistantChat } from './components/panel/AssistantChat';
-
+import { LoginPage } from './pages/LoginPage';
+import { PublicChatPage } from './pages/PublicChatPage';
 export function App() {
+      const [role, setRole] = useState<string | null>(
+    () => sessionStorage.getItem('truenet_role')
+  );
+  const [userEmail, setUserEmail] = useState<string>(
+    () => sessionStorage.getItem('truenet_email') ?? ''
+  );
+
+  const handleSignOut = () => {
+    sessionStorage.removeItem('truenet_role');
+    sessionStorage.removeItem('truenet_email');
+    setRole(null);
+    setUserEmail('');
+  };
   const [activeTab, setActiveTab] = useState<PageTab>('dashboard');
   const [currentRole, setCurrentRole] = useState<string>('Investigator');
   const [dataMasked, setDataMasked] = useState<boolean>(true);
@@ -70,6 +84,22 @@ export function App() {
     setSelectedEntityId(null);
     setActiveTab('what-if');
   };
+      if (!role) {
+    return (
+      <LoginPage
+        onLogin={(r, e) => {
+          sessionStorage.setItem('truenet_role', r);
+          sessionStorage.setItem('truenet_email', e);
+          setRole(r);
+          setUserEmail(e);
+        }}
+      />
+    );
+  }
+
+  if (role === 'User') {
+    return <PublicChatPage userEmail={userEmail} onSignOut={handleSignOut} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F0F4F8] text-slate-800 antialiased font-sans selection:bg-blue-500/20 selection:text-blue-900">
