@@ -7,19 +7,19 @@ Lakehouse Pipeline, and Security/Audit logs.
 
 from fastapi import APIRouter, HTTPException, Query, Body
 from typing import List, Dict, Any, Optional
-from backend.app.models.schemas import (
+from app.models.schemas import (
     DashboardSummary, CaseDetail, EntityNode, EntityDetail,
     GraphNetwork, ShortestPathResponse, InvestigationLead,
     SuspiciousPattern, EvidenceDetail, WhatIfRequest, WhatIfResponse,
     AuditLogEntry
 )
-from backend.app.services.case_service import case_service
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.analytics.patterns import pattern_engine
-from backend.app.analytics.leads import leads_engine
-from backend.app.entire.evidence_trace import evidence_trace_engine
-from backend.app.services.what_if_simulator import what_if_simulator
-from backend.app.ai.ai_investigator import analyze_query
+from app.services.case_service import case_service
+from app.graph.graph_adapter import graph_engine
+from app.analytics.patterns import pattern_engine
+from app.analytics.leads import leads_engine
+from app.entire.evidence_trace import evidence_trace_engine
+from app.services.what_if_simulator import what_if_simulator
+from app.ai.ai_investigator import analyze_query
 
 router = APIRouter(prefix="/api")
 

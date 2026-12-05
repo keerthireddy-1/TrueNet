@@ -1,33 +1,26 @@
-"""
-CrimeGraph AI — Backend Application Main Entrypoint
-FastAPI server connecting Databricks Lakehouse, AI/NLP Extraction,
-Criminal Knowledge Graph, Entire Integration, and Investigation Dashboard APIs.
-"""
-
-import os
+﻿import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from backend.app.api.router import router
-from backend.app.services.case_service import case_service
+from app.api.router import router
+from app.api.public import router as public_router
+from app.api.reports import router as reports_router
+from app.services.case_service import case_service
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("==================================================")
-    print("CrimeGraph AI — Initializing Investigation Server")
-    print("==================================================")
+    print("TrueNet - Initializing Investigation Server")
     case_service.bootstrap_system()
     yield
-    print("[CrimeGraph AI] Backend shutdown complete.")
+    print("[TrueNet] Backend shutdown complete.")
 
 app = FastAPI(
-    title="CrimeGraph AI — Investigative Intelligence Platform",
-    description="Backend APIs for criminal network analysis, Databricks Medallion pipeline, AI entity extraction, graph analytics, and What-If investigation simulator.",
+    title="TrueNet",
+    description="Misinformation detection and investigative intelligence platform.",
     version="1.0.0",
     lifespan=lifespan
 )
 
-# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -36,21 +29,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount API Router
 app.include_router(router)
+app.include_router(public_router)
+app.include_router(reports_router)
 
 @app.get("/")
 def root_status():
-    return {
-        "platform": "CrimeGraph AI",
-        "tagline": "From fragmented crime data to connected investigative intelligence.",
-        "status": "OPERATIONAL",
-        "version": "1.0.0",
-        "lakehouse_status": "ONLINE",
-        "graph_engine": "NetworkX In-Memory MultiDiGraph (Neo4j Ready)",
-        "docs_url": "/docs"
-    }
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("backend.app.main:app", host="127.0.0.1", port=8000, reload=True)
+    return {"platform": "TrueNet", "status": "OPERATIONAL", "docs_url": "/docs"}

@@ -158,3 +158,128 @@ export async function searchEntities(query: string): Promise<any> {
   if (!res.ok) throw new Error('Failed to search entities');
   return res.json();
 }
+
+export type ReportStatus =
+  | 'PENDING_REVIEW'
+  | 'UNDER_REVIEW'
+  | 'LINKED_TO_CASE'
+  | 'DISMISSED';
+
+export interface CitizenReport {
+  report_id: string;
+  source_type: string;
+  article_url: string | null;
+  article_text: string | null;
+  prediction: string | null;
+  confidence: number | null;
+  extracted_entities: Record<string, any>;
+  complaint_description: string;
+  reporter_contact: string | null;
+  status: ReportStatus;
+  case_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CitizenReportList {
+  count: number;
+  reports: CitizenReport[];
+}
+
+export interface ReportAnalysis {
+  report_id: string;
+  prediction: string | null;
+  confidence: number | null;
+  extracted_entities: Record<string, any>;
+  graph_matches: Array<{
+    report_entity: string;
+    entity_kind: string;
+    graph_node_id: string;
+    graph_node_label: string;
+    graph_node_type: string;
+    cases: string[];
+  }>;
+  original_article_text: string | null;
+  disclaimer: string;
+}
+
+export async function fetchCitizenReports(
+  status?: ReportStatus
+): Promise<CitizenReportList> {
+  const query = status ? `?status=${encodeURIComponent(status)}` : '';
+  const res = await fetch(`${API_BASE}/investigator/reports${query}`);
+
+  if (!res.ok) {
+    throw new Error('Failed to load citizen reports');
+  }
+
+  return res.json();
+}
+
+export async function fetchCitizenReport(
+  reportId: string
+): Promise<CitizenReport> {
+  const res = await fetch(
+    `${API_BASE}/investigator/reports/${encodeURIComponent(reportId)}`
+  );
+
+  if (!res.ok) {
+    throw new Error('Failed to load report details');
+  }
+
+  return res.json();
+}
+
+export async function fetchCitizenReportAnalysis(
+  reportId: string
+): Promise<ReportAnalysis> {
+  const res = await fetch(
+    `${API_BASE}/investigator/reports/${encodeURIComponent(reportId)}/analysis`
+  );
+
+  if (!res.ok) {
+    throw new Error('Failed to load report analysis');
+  }
+
+  return res.json();
+}
+
+export async function updateCitizenReportStatus(
+  reportId: string,
+  status: ReportStatus
+): Promise<CitizenReport> {
+  const res = await fetch(
+    `${API_BASE}/investigator/reports/${encodeURIComponent(reportId)}/status`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error('Failed to update report status');
+  }
+
+  return res.json();
+}
+
+export async function linkCitizenReportToCase(
+  reportId: string,
+  caseId: string
+): Promise<CitizenReport> {
+  const res = await fetch(
+    `${API_BASE}/investigator/reports/${encodeURIComponent(reportId)}/case`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ case_id: caseId })
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error('Failed to link report to case');
+  }
+
+  return res.json();
+}

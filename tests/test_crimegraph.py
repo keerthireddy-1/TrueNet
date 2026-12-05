@@ -6,14 +6,14 @@ Investigation Leads, What-If Simulator, and FastAPI REST endpoints.
 
 import pytest
 from fastapi.testclient import TestClient
-from backend.app.main import app
-from backend.app.services.case_service import case_service
-from backend.app.ai.nlp_extractor import nlp_extractor
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.analytics.patterns import pattern_engine
-from backend.app.analytics.leads import leads_engine
-from backend.app.services.what_if_simulator import what_if_simulator
-from backend.app.models.schemas import WhatIfRequest
+from app.main import app
+from app.services.case_service import case_service
+from app.ai.nlp_extractor import nlp_extractor
+from app.graph.graph_adapter import graph_engine
+from app.analytics.patterns import pattern_engine
+from app.analytics.leads import leads_engine
+from app.services.what_if_simulator import what_if_simulator
+from app.models.schemas import WhatIfRequest
 from databricks.lakehouse_engine import LakehousePipeline
 
 @pytest.fixture(scope="session", autouse=True)

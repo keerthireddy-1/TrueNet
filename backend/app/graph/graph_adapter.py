@@ -8,7 +8,7 @@ alongside an interface for Neo4j database connection.
 import os
 import networkx as nx
 from typing import List, Dict, Any, Optional, Set, Tuple
-from backend.app.models.schemas import (
+from app.models.schemas import (
     EntityNode, RelationshipEdge, GraphNetwork,
     ShortestPathResponse
 )

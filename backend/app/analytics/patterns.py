@@ -10,8 +10,8 @@ to discover multi-entity criminal patterns:
 """
 
 from typing import List, Dict, Any, Optional
-from backend.app.models.schemas import SuspiciousPattern
-from backend.app.graph.graph_adapter import graph_engine
+from app.models.schemas import SuspiciousPattern
+from app.graph.graph_adapter import graph_engine
 
 class SuspiciousPatternEngine:
     def detect_patterns(self, lakehouse_data: Optional[Dict[str, Any]] = None) -> List[SuspiciousPattern]:

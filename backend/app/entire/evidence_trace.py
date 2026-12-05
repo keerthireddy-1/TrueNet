@@ -5,7 +5,7 @@ back to Bronze/Silver datasets and raw document records.
 """
 
 from typing import List, Dict, Any, Optional
-from backend.app.models.schemas import EvidenceDetail
+from app.models.schemas import EvidenceDetail
 
 class EvidenceTraceEngine:
     def __init__(self):

@@ -7,11 +7,11 @@ Returns evidence-backed answers, reasoning steps, graph paths, and impact deltas
 
 import re
 from typing import Dict, Any, List
-from backend.app.models.schemas import WhatIfRequest, WhatIfResponse, EntityNode, RelationshipEdge, EvidenceChainItem
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.entire.relationship_reasoning import relationship_reasoning_engine
-from backend.app.entire.impact_analysis import impact_analysis_engine
-from backend.app.entire.evidence_trace import evidence_trace_engine
+from app.models.schemas import WhatIfRequest, WhatIfResponse, EntityNode, RelationshipEdge, EvidenceChainItem
+from app.graph.graph_adapter import graph_engine
+from app.entire.relationship_reasoning import relationship_reasoning_engine
+from app.entire.impact_analysis import impact_analysis_engine
+from app.entire.evidence_trace import evidence_trace_engine
 
 class WhatIfSimulatorService:
     def process_query(self, req: WhatIfRequest) -> WhatIfResponse:

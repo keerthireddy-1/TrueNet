@@ -10,7 +10,7 @@ import re
 import os
 import time
 from typing import List, Dict, Any, Optional
-from backend.app.models.schemas import ExtractedEntity, ExtractedRelationship, NLPExtractionResult
+from app.models.schemas import ExtractedEntity, ExtractedRelationship, NLPExtractionResult
 
 class NLPEntityExtractor:
     def __init__(self):

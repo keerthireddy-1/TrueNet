@@ -4,7 +4,7 @@ Evaluates structural impact on criminal networks when specific nodes or channels
 """
 
 from typing import Dict, Any, Optional
-from backend.app.graph.graph_adapter import graph_engine
+from app.graph.graph_adapter import graph_engine
 
 class ImpactAnalysisEngine:
     def __init__(self, api_key: Optional[str] = None):

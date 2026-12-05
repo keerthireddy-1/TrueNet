@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar, PageTab } from './components/layout/Sidebar';
@@ -10,6 +11,7 @@ import { EvidenceExplorerPage } from './pages/EvidenceExplorerPage';
 import { WhatIfSimulatorPage } from './pages/WhatIfSimulatorPage';
 import { LakehousePage } from './pages/LakehousePage';
 import { AuditPage } from './pages/AuditPage';
+import { CitizenReportsPage } from './pages/CitizenReportsPage';
 import { EntityDetailDrawer } from './components/graph/EntityDetailDrawer';
 import { EdgeDetailModal } from './components/graph/EdgeDetailModal';
 import { RelationshipEdge } from './types/api';
@@ -30,7 +32,12 @@ export function App() {
   const [highlightedEdgeIds, setHighlightedEdgeIds] = useState<string[]>([]);
   const [networkCaseId, setNetworkCaseId] = useState<string>('ALL');
   const [assistantPendingQuery, setAssistantPendingQuery] = useState<string | null>(null);
-  const [badgeCounts, setBadgeCounts] = useState<{ leads?: number; patterns?: number; cases?: number }>({
+
+  const [badgeCounts, setBadgeCounts] = useState<{
+    leads?: number;
+    patterns?: number;
+    cases?: number;
+  }>({
     leads: 4,
     patterns: 5,
     cases: 25
@@ -66,6 +73,7 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F0F4F8] text-slate-800 antialiased font-sans selection:bg-blue-500/20 selection:text-blue-900">
+
       {/* Top Application Navbar */}
       <Navbar
         currentRole={currentRole}
@@ -77,6 +85,7 @@ export function App() {
 
       {/* Main Workspace Layout */}
       <div className="flex-1 flex overflow-hidden">
+
         {/* Left Sidebar Navigation */}
         <Sidebar
           activeTab={activeTab}
@@ -86,6 +95,7 @@ export function App() {
 
         {/* Dynamic Center Page Canvas */}
         <main className="flex-1 overflow-y-auto bg-[#F0F4F8] relative">
+
           {activeTab === 'dashboard' && (
             <DashboardPage
               onNavigate={handleNavigate}
@@ -114,7 +124,9 @@ export function App() {
               initialHighlightedEdgeIds={highlightedEdgeIds}
               onSelectEntity={(id) => setSelectedEntityId(id)}
               onSelectEdge={(edge) => setSelectedEdge(edge)}
-              onOpenAssistant={(query) => setAssistantPendingQuery(query || "Explain the active network")}
+              onOpenAssistant={(query) =>
+                setAssistantPendingQuery(query || 'Explain the active network')
+              }
             />
           )}
 
@@ -125,6 +137,10 @@ export function App() {
                 setActiveTab('evidence');
               }}
             />
+          )}
+
+          {activeTab === 'citizen-reports' && (
+            <CitizenReportsPage />
           )}
 
           {activeTab === 'patterns' && (
@@ -153,7 +169,10 @@ export function App() {
 
           {activeTab === 'lakehouse' && <LakehousePage />}
 
-          {activeTab === 'audit' && <AuditPage currentRole={currentRole} />}
+          {activeTab === 'audit' && (
+            <AuditPage currentRole={currentRole} />
+          )}
+
         </main>
       </div>
 
@@ -162,13 +181,17 @@ export function App() {
         <div className="flex items-center space-x-2">
           <span className="font-semibold text-blue-600">CrimeGraph AI</span>
           <span>|</span>
-          <span>Powered by <span className="font-medium text-slate-700">Databricks</span> • <span className="font-medium text-slate-700">Neo4j</span> • <span className="font-medium text-slate-700">Entire</span></span>
+          <span>
+            Powered by <span className="font-medium text-slate-700">Databricks</span> •{' '}
+            <span className="font-medium text-slate-700">Neo4j</span> •{' '}
+            <span className="font-medium text-slate-700">Entire</span>
+          </span>
           <span>|</span>
-          <span className="hidden md:inline">Building safer communities through data intelligence.</span>
+          <span className="hidden md:inline">
+            Building safer communities through data intelligence.
+          </span>
         </div>
-        <div className="font-mono text-slate-400">
-          v1.0.0
-        </div>
+        <div className="font-mono text-slate-400">v1.0.0</div>
       </footer>
 
       {/* Slide-over 360° Entity Inspector Drawer */}
@@ -191,21 +214,24 @@ export function App() {
       />
 
       {/* Global AI Assistant */}
-      <AssistantChat 
+      <AssistantChat
         pendingQuery={assistantPendingQuery}
         onClearPendingQuery={() => setAssistantPendingQuery(null)}
         onOpenPath={(nodes, caseId, edgeIds) => {
           setHighlightedNodes(nodes || []);
           setHighlightedEdgeIds(edgeIds || []);
+
           if (caseId) {
             setNetworkCaseId(caseId);
             setTargetCaseId(caseId);
           } else {
             setNetworkCaseId('ALL');
           }
+
           setActiveTab('network');
-        }} 
+        }}
       />
+
     </div>
   );
 }

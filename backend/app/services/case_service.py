@@ -9,14 +9,14 @@ import json
 import time
 from typing import List, Dict, Any, Optional
 from datetime import datetime
-from backend.app.models.schemas import (
+from app.models.schemas import (
     CaseDetail, DashboardSummary, GraphNetwork, InvestigationLead,
     SuspiciousPattern, NLPExtractionResult
 )
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.ai.nlp_extractor import nlp_extractor
-from backend.app.analytics.patterns import pattern_engine
-from backend.app.analytics.leads import leads_engine
+from app.graph.graph_adapter import graph_engine
+from app.ai.nlp_extractor import nlp_extractor
+from app.analytics.patterns import pattern_engine
+from app.analytics.leads import leads_engine
 from databricks.lakehouse_engine import LakehousePipeline, LAKEHOUSE_DIR
 
 class CaseService:

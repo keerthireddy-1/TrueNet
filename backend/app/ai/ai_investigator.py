@@ -3,11 +3,11 @@ import re
 import time
 from typing import Dict, Any, Optional, List, Tuple
 from openai import OpenAI
-from backend.app.ai.nlp_extractor import NLPEntityExtractor
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.services.case_service import case_service
-from backend.app.analytics.leads import leads_engine
-from backend.app.analytics.patterns import pattern_engine
+from app.ai.nlp_extractor import NLPEntityExtractor
+from app.graph.graph_adapter import graph_engine
+from app.services.case_service import case_service
+from app.analytics.leads import leads_engine
+from app.analytics.patterns import pattern_engine
 
 nlp = NLPEntityExtractor()
 

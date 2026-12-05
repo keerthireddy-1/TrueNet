@@ -5,8 +5,8 @@ and entity path synthesis using graph topology and Lakehouse provenance.
 """
 
 from typing import List, Dict, Any, Optional
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.models.schemas import ShortestPathResponse, EntityNode, RelationshipEdge
+from app.graph.graph_adapter import graph_engine
+from app.models.schemas import ShortestPathResponse, EntityNode, RelationshipEdge
 
 class RelationshipReasoningEngine:
     def __init__(self, api_key: Optional[str] = None):

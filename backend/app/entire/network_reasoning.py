@@ -5,7 +5,7 @@ and computes connection strength across diverse relationship channels.
 """
 
 from typing import Dict, Any, List, Optional
-from backend.app.graph.graph_adapter import graph_engine
+from app.graph.graph_adapter import graph_engine
 
 class NetworkReasoningEngine:
     def __init__(self, api_key: Optional[str] = None):

@@ -8,9 +8,9 @@ Strictly adheres to Responsible AI: No assertion of guilt or punitive recommenda
 import json
 from typing import List, Dict, Any, Optional
 from datetime import datetime
-from backend.app.models.schemas import InvestigationLead, EvidenceChainItem
-from backend.app.graph.graph_adapter import graph_engine
-from backend.app.analytics.patterns import pattern_engine
+from app.models.schemas import InvestigationLead, EvidenceChainItem
+from app.graph.graph_adapter import graph_engine
+from app.analytics.patterns import pattern_engine
 
 class InvestigationLeadsEngine:
     def generate_leads(self) -> List[InvestigationLead]:
